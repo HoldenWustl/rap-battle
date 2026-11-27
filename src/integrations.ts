@@ -26,5 +26,8 @@ export const integrations: Record<
 > = {
   google: { billing: 'user' },
   composio: { billing: 'user' },
-  // openai: { billing: 'developer', anonymous: true },
+  // The AI judge. Owner-billed, and deliberately NOT anonymous: it is only
+  // ever called from the submitVerse server action, which needs a signed-in
+  // rapper who is actually in the battle, so a bot can't burn credits.
+  openai: { billing: 'developer' },
 }

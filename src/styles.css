@@ -232,3 +232,32 @@
     touch-action: manipulation;
   }
 }
+
+/* Rap battle animations */
+@keyframes rb-pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes rb-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rb-float {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-150px) scale(1.25); opacity: 0; }
+}
+@keyframes rb-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.rb-pop { display: inline-block; animation: rb-pop 0.35s ease-out both; }
+.rb-in { animation: rb-in 0.3s ease-out both; }
+.rb-float { opacity: 0; animation: rb-float 2.2s ease-out forwards; }
+.rb-bob { animation: rb-bob var(--bob, 0.68s) ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-pop, .rb-in, .rb-float, .rb-bob { animation: none; opacity: 1; }
+  .rb-float { display: none; }
+}
